@@ -58,6 +58,21 @@
 
     /* SECTIONS */
     .sec { padding: 40px; }
+    .sec-meet { background: linear-gradient(180deg,#eef2ff,#f8fafc); }
+    .sec-fund { background: linear-gradient(180deg,#fffbeb,#fff7ed); border-bottom: 1px solid #fde68a; }
+    .sec-hotel { background: linear-gradient(180deg,#ecfeff,#f0fdf4); }
+    .rainbow { height: 6px; background: linear-gradient(90deg,#fb7185,#fb923c,#fde047,#34d399,#38bdf8,#a78bfa,#f472b6); }
+    .c-sky { background:#0ea5e9; box-shadow:0 10px 15px -3px #bae6fd; } .c-violet { background:#7c3aed; box-shadow:0 10px 15px -3px #ddd6fe; }
+    .fee { display:flex; align-items:center; gap:14px; background:#fff; border:2px solid #fcd34d; border-radius:18px; padding:18px 20px; margin-bottom:16px; box-shadow:0 8px 16px -8px rgba(217,119,6,.35); }
+    .fee .ic { width:48px; height:48px; border-radius:14px; background:#f59e0b; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none; }
+    .fee .l { font-size:12px; font-weight:700; color:#b45309; } .fee .a { font-size:26px; font-weight:900; color:#92400e; } .fee .n { font-size:12px; color:#a16207; }
+    .sp-title { font-size:14px; font-weight:800; color:#be185d; margin:6px 0 10px; }
+    .sp { display:flex; align-items:center; gap:12px; background:#fff; border-radius:16px; padding:12px 16px; margin-bottom:10px; border:1px solid #fde68a; }
+    .sp .av { width:40px; height:40px; border-radius:50%; color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; flex:none; }
+    .sp .nm { font-weight:800; color:var(--slate-900); } .sp .nt { font-size:12px; color:var(--slate-500); margin-top:2px; }
+    .sp .am { margin-left:auto; font-weight:900; color:#be185d; background:#fce7f3; padding:5px 12px; border-radius:9999px; white-space:nowrap; font-size:14px; }
+    .sp-total { display:flex; justify-content:space-between; align-items:center; background:linear-gradient(90deg,#ec4899,#f59e0b); color:#fff; border-radius:16px; padding:14px 18px; font-weight:800; margin-top:6px; }
+    .sp-thanks { text-align:center; font-size:13px; color:#b45309; margin-top:12px; font-weight:600; }
     .sec-gray { background: var(--slate-50); border-bottom: 1px solid var(--slate-100); }
     .sec-white { background: #fff; }
     .sec-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--indigo-900); margin-bottom: 28px; }
@@ -66,7 +81,7 @@
     .day-head { text-align: center; margin-bottom: 28px; }
     .day-badge { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 9999px; margin-bottom: 12px; }
     .d1 .day-badge { background: var(--indigo-50); color: var(--indigo-600); }
-    .d2 .day-badge { background: var(--blue-50); color: var(--blue-600); }
+    .d2 .day-badge { background: #ccfbf1; color: #0f766e; }
     .day-head h2 { font-size: 28px; font-weight: 900; color: var(--slate-900); margin-bottom: 6px; }
     .day-head p { font-size: 14px; color: var(--slate-500); font-weight: 500; }
 
@@ -88,11 +103,11 @@
     .time b { display: block; font-size: 15px; font-weight: 800; color: var(--slate-900); }
     .time span { display: block; font-size: 12px; font-weight: 600; color: var(--slate-400); }
     .ico-round { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
-    .d1 .ico-round { background: var(--indigo-50); color: var(--indigo-600); }
-    .d2 .ico-round { background: var(--blue-50); color: var(--blue-600); }
+    .ico-round { background: var(--bg, var(--indigo-50)); color: var(--c, var(--indigo-600)); }
+    .item { border-left: 5px solid var(--c, var(--indigo-600)); }
     .body { flex: 1; min-width: 0; }
     .body .t { font-size: 16px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background: var(--slate-100); color: var(--slate-500); }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background: var(--bg, var(--slate-100)); color: var(--c, var(--slate-500)); }
     .body p { font-size: 13.5px; color: var(--slate-500); line-height: 1.6; font-weight: 500; }
     .chev { flex: none; color: var(--slate-400); font-size: 12px; }
 
@@ -119,7 +134,7 @@
     .overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.6); backdrop-filter: blur(4px); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
     .overlay.open { display: flex; }
     .modal { width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; background: #fff; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.4); animation: pop .3s cubic-bezier(.16,1,.3,1) both; }
-    .m-head { position: relative; background: linear-gradient(to bottom right, var(--indigo-950), var(--indigo-900), var(--blue-900)); color: #fff; padding: 32px 28px 26px; }
+    .m-head { border-top: 6px solid var(--c, #6366f1); position: relative; background: linear-gradient(to bottom right, var(--indigo-950), var(--indigo-900), var(--blue-900)); color: #fff; padding: 32px 28px 26px; }
     .m-close { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 9999px; border: none; background: rgba(255,255,255,.15); color: #fff; font-size: 15px; cursor: pointer; }
     .m-close:hover { background: rgba(255,255,255,.28); }
     .m-day { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 9999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: var(--blue-100); margin-bottom: 14px; }
@@ -157,7 +172,22 @@
       .item { break-inside: avoid; box-shadow: none; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
-  </style>
+      /* 시간 칸 전체 색 + 가독성 */
+    .item { padding: 0 !important; gap: 0 !important; overflow: hidden; align-items: stretch !important; border-left: 0 !important; }
+    .item .time { width: 88px; padding: 0 6px; border-radius: 0; background: var(--c); display: flex; flex-direction: column; justify-content: center; }
+    .item .time b { color: #fff; font-size: 16px; }
+    .item .time span { color: #fff; opacity: .9; font-size: 12px; }
+    .item .ico-round { margin: 16px 12px 16px 14px; align-self: center; width: 46px; height: 46px; font-size: 19px; }
+    .item .body { padding: 14px 0; align-self: center; }
+    .body .t { font-size: 17px; }
+    .body p { font-size: 14.5px; color: var(--slate-600); line-height: 1.65; }
+    .item .tag { font-size: 12px; }
+    .click { flex: none; align-self: center; margin: 0 14px 0 8px; font-size: 12px; font-weight: 800; color: var(--c); background: var(--bg); padding: 7px 11px; border-radius: 9999px; white-space: nowrap; }
+    .click i { font-size: 10px; margin-left: 3px; }
+    .tap-hint { text-align: center; font-size: 13px; color: var(--slate-500); margin: -8px 0 18px; }
+    .tap-hint b { color: var(--indigo-600); }
+    @media (max-width: 560px) { .item .time { width: 70px; } .item .time b { font-size: 14px; } .item .ico-round { display: none; } .item .body { padding-left: 12px; } .body .t { font-size: 16px; } .body p { font-size: 14px; } .click { margin-right: 10px; padding: 6px 9px; } }
+    </style>
 </head>
 <body>
 
@@ -181,15 +211,18 @@
     </div>
   </header>
 
-  <section class="sec sec-gray">
-    <h2 class="sec-title"><i class="fa-regular fa-calendar-check"></i>출발 집합 안내</h2>
+  <div class="rainbow"></div>
+  <section class="sec sec-meet">
+    <h2 class="sec-title"><i class="fa-regular fa-calendar-check" style="color:#0ea5e9"></i>출발 집합 안내</h2>
     <div class="grid2" id="meet"></div>
   </section>
 
   <section class="sec sec-white d1" id="day1"></section>
 
-  <section class="sec sec-gray" id="hotel">
-    <h2 class="sec-title"><i class="fa-solid fa-hotel"></i>숙소 안내</h2>
+  <section class="sec sec-fund" id="fund"></section>
+
+  <section class="sec sec-hotel" id="hotel">
+    <h2 class="sec-title"><i class="fa-solid fa-hotel" style="color:#7c3aed"></i>숙소 안내</h2>
     <div class="notice" id="hotel-notice"></div>
     <div class="rows" id="hotel-rows"></div>
     <div class="links" id="hotel-links"></div>
@@ -197,6 +230,7 @@
 
   <section class="sec sec-white d2" id="day2"></section>
 
+  <div class="rainbow"></div>
   <footer class="foot" id="foot"></footer>
 </main>
 
@@ -244,9 +278,25 @@ const FAMILY = [
 
 // 출발 집합 장소
 const MEETING = [
-  { label: '첫 번째 탑승', time: '10:00', place: '신천역 1번 출구 앞' },
-  { label: '두 번째 탑승', time: '10:30', place: '관악역 1번 출구 앞' },
+  { label: '첫 번째 탑승', time: '09:00', place: '신천역 1번 출구 앞' },
+  { label: '두 번째 탑승', time: '09:30', place: '관악역 1번 출구 앞' },
 ];
+
+// 회비 · 후원 (won 은 숫자로, 합계는 자동 계산됩니다)
+const FEE = { label: '참가 회비 (1인)', amount: '20만원', note: '전체 일정에 대한 회비입니다.' };
+const SPONSORS = [
+  { name: '최영목', won: 500000, note: '' },
+  { name: '홍예진', won: 50000, note: '' },
+  { name: '김선화', won: 100000, note: '자녀들에게 따뜻한 차 한잔을 사주신다고 해요' },
+];
+
+// 일정 종류별 색 (tag → [글자색, 배경색])
+const TAGCOLOR = {
+  '출발':['#0ea5e9','#e0f2fe'], '이동':['#0ea5e9','#e0f2fe'], '도착':['#0ea5e9','#e0f2fe'],
+  '산책':['#10b981','#d1fae5'], '식사':['#f97316','#ffedd5'], '조식':['#f97316','#ffedd5'],
+  '카페':['#ec4899','#fce7f3'], '숙박':['#7c3aed','#ede9fe'], '탐방':['#0d9488','#ccfbf1'],
+  '놀이':['#b45309','#fef3c7'], '휴식':['#0891b2','#cffafe'], '귀가':['#ef4444','#fee2e2'],
+};
 
 // 숙소 정보 (확정되면 값만 채워 주세요. 비워두면 '미정'으로 표시됩니다)
 const HOTEL = {
@@ -268,9 +318,9 @@ const DAYS = [
   {
     id: 'day1', badge: 'DAY 1', title: '첫째 날', date: '1월 1일(금)', sub: '은파공원에서 윳놀이까지',
     items: [
-      { key:'depart', time:['10:00'], icon:'fa-car-side', tag:'출발', title:'신천역 · 관악역 출발',
-        desc:'신천역 10시, 관악역 10시 30분에 차례로 만나 함께 출발합니다.',
-        detail:[['10:00','신천역 1번 출구 앞'],['10:30','관악역 1번 출구 앞'],['안내','집합 시간에 늦지 않게 모여 주세요']] },
+      { key:'depart', time:['09:00'], icon:'fa-car-side', tag:'출발', title:'신천역 · 관악역 출발',
+        desc:'신천역 9시, 관악역 9시 30분에 차례로 만나 함께 출발합니다.',
+        detail:[['09:00','신천역 1번 출구 앞'],['09:30','관악역 1번 출구 앞'],['안내','집합 시간에 늦지 않게 모여 주세요']] },
       { key:'arrive', time:['13:30'], icon:'fa-hotel', tag:'도착', title:'은파팰리스호텔 도착',
         desc:'군산에 도착해 첫 일정을 시작합니다.',
         detail:[['도착','13:30'],['체크인','15:00 (도착 후 은파공원 산책을 먼저 다녀옵니다)'],['숙소','은파팰리스호텔 · 자세한 정보는 숙소 안내에서 확인']] },
@@ -364,7 +414,7 @@ function renderTop() {
   document.getElementById('hero-title').innerHTML = TRIP.title;
   document.getElementById('hero-sub').innerHTML = TRIP.sub;
   document.getElementById('foot').innerHTML = TRIP.footer;
-  const icons = [['bg-indigo','fa-regular fa-clock'], ['bg-blue','fa-solid fa-location-dot']];
+  const icons = [['c-sky','fa-regular fa-clock'], ['c-violet','fa-solid fa-location-dot']];
   document.getElementById('meet').innerHTML = MEETING.map((m, i) => `
     <div class="info-card">
       <div class="ico-sq ${icons[i % 2][0]}"><i class="${icons[i % 2][1]}"></i></div>
@@ -434,16 +484,17 @@ function timeHtml(t) {
 function renderDays() {
   DAYS.forEach(day => {
     const items = day.items.map(it => {
-      MODAL[it.key] = { day: `${day.badge} · ${day.date}`, title: it.title, time: it.time.join(' ~ '), detail: it.detail, links: it.links || [] };
+      const [fg,bg] = TAGCOLOR[it.tag] || ['#4f46e5','#eef2ff'];
+      MODAL[it.key] = { c: fg, day: `${day.badge} · ${day.date}`, title: it.title, time: it.time.join(' ~ '), detail: it.detail, links: it.links || [] };
       return `
-      <button class="item" onclick="openModal('${it.key}')">
+      <button class="item" style="--c:${fg};--bg:${bg}" onclick="openModal('${it.key}')">
         <div class="time">${timeHtml(it.time)}</div>
         <div class="ico-round"><i class="fa-solid ${it.icon}"></i></div>
         <div class="body">
           <div class="t">${it.title}<span class="tag">${it.tag}</span></div>
           <p>${it.desc}</p>
         </div>
-        <i class="fa-solid fa-chevron-right chev"></i>
+        <span class="click">클릭<i class="fa-solid fa-chevron-right"></i></span>
       </button>`;
     }).join('');
     document.getElementById(day.id).innerHTML = `
@@ -452,6 +503,7 @@ function renderDays() {
         <h2>${day.title}</h2>
         <p>${day.date} · ${day.sub}</p>
       </div>
+      <p class="tap-hint"><b>클릭</b>하면 자세한 안내를 볼 수 있어요</p>
       <div class="list">${items}</div>`;
   });
 }
@@ -467,6 +519,7 @@ function renderHotel() {
 
 function openModal(key) {
   const d = MODAL[key]; if (!d) return;
+  document.querySelector('.m-head').style.setProperty('--c', d.c);
   document.getElementById('m-day').textContent = d.day;
   document.getElementById('m-title').textContent = d.title;
   document.getElementById('m-time').innerHTML = '<i class="fa-regular fa-clock"></i>' + d.time;
@@ -484,7 +537,21 @@ function closeModalDirect() {
 function closeModal(e) { if (e.target.id === 'overlay') closeModalDirect(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
 
-renderTop(); renderFamily(); renderDays(); renderHotel();
+function fmt(w) { return w % 10000 === 0 ? (w / 10000).toLocaleString('ko-KR') + '만원' : w.toLocaleString('ko-KR') + '원'; }
+function renderFund() {
+  const pal = ['#fb7185','#34d399','#38bdf8','#a78bfa','#f472b6','#fb923c'];
+  const total = SPONSORS.reduce((a, b) => a + b.won, 0);
+  document.getElementById('fund').innerHTML = `
+    <h2 class="sec-title"><i class="fa-solid fa-hand-holding-heart" style="color:#f59e0b"></i>회비 · 후원 안내</h2>
+    <div class="fee"><div class="ic"><i class="fa-solid fa-coins"></i></div>
+      <div><div class="l">${FEE.label}</div><div class="a">${FEE.amount}</div>${FEE.note ? `<div class="n">${FEE.note}</div>` : ''}</div></div>
+    <div class="sp-title"><i class="fa-solid fa-heart" style="margin-right:6px"></i>따뜻한 후원</div>
+    ${SPONSORS.map((s, i) => `<div class="sp"><div class="av" style="background:${pal[i % pal.length]}">${s.name[0]}</div>
+      <div><div class="nm">${s.name}</div>${s.note ? `<div class="nt">${s.note}</div>` : ''}</div><div class="am">${fmt(s.won)}</div></div>`).join('')}
+    <div class="sp-total"><span>후원 합계</span><span>${fmt(total)}</span></div>
+    <div class="sp-thanks">따뜻한 마음에 감사드립니다 💛</div>`;
+}
+renderTop(); renderFamily(); renderDays(); renderFund(); renderHotel();
 </script>
 </body>
 </html>
