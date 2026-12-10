@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어머니와 여섯 딸들의 군산 1박 2일</title>
+  <meta property="og:title" content="어머니와 여섯 딸들이 함께하는 군산 1박 2일" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --indigo-950: #1e1b4b; --indigo-900: #312e81; --indigo-600: #4f46e5; --indigo-100: #e0e7ff; --indigo-50: #eef2ff;
+      --blue-900: #1e3a8a; --blue-600: #2563eb; --blue-100: #dbeafe; --blue-50: #eff6ff;
+      --yellow-300: #fde047; --yellow-400: #facc15;
+      --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0; --slate-400: #94a3b8; --slate-500: #64748b; --slate-600: #475569; --slate-900: #0f172a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif; background: var(--slate-100); color: var(--slate-900); padding: 40px 24px; display: flex; flex-direction: column; align-items: center; letter-spacing: -0.02em; word-break: keep-all; }
+    button { font-family: inherit; }
+
+    .toolbar { width: 100%; max-width: 672px; display: flex; justify-content: flex-end; margin-bottom: 16px; }
+    .print-btn { background: #fff; color: var(--slate-600); border: 1px solid var(--slate-200); border-radius: 9999px; padding: 8px 20px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .print-btn i { margin-right: 8px; }
+    .print-btn:hover { background: var(--slate-50); }
+
+    .sheet { width: 100%; max-width: 672px; background: #fff; border: 1px solid var(--slate-200); border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); overflow: hidden; }
+
+    /* HERO */
+    .hero { position: relative; background: linear-gradient(to bottom right, var(--indigo-950), var(--indigo-900), var(--blue-900)); color: #fff; padding: 56px 32px 48px; text-align: center; }
+    .hero .dots { position: absolute; inset: 0; opacity: .05; pointer-events: none; background-image: radial-gradient(#fff 1.5px, transparent 1.5px); background-size: 24px 24px; }
+    .hero-inner { position: relative; z-index: 1; }
+    .pill { display: inline-flex; align-items: center; padding: 6px 20px; border-radius: 9999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: var(--blue-100); font-size: 14px; font-weight: 700; margin-bottom: 28px; }
+    .hero h1 { font-size: 36px; font-weight: 900; line-height: 1.3; margin-bottom: 28px; }
+    .hero h1 .y { color: var(--yellow-300); }
+    .bar { width: 64px; height: 4px; background: var(--yellow-400); border-radius: 9999px; margin: 0 auto 24px; }
+    .hero p.sub { color: var(--indigo-100); font-size: 17px; line-height: 1.7; margin-bottom: 32px; }
+    .family { width: 100%; max-width: 560px; margin: 0 auto 30px; }
+    .family svg { display: block; width: 100%; height: auto; }
+    .family img { display: block; width: 100%; max-width: 520px; margin: 0 auto; border-radius: 20px; border: 4px solid rgba(255,255,255,.25); box-shadow: 0 20px 40px -12px rgba(0,0,0,.5); }
+    .fig { animation: bob 2.8s ease-in-out infinite; }
+    .spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.2s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) { .fig, .spark { animation: none; } }
+    .jump { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .jump a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 9999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); transition: background .2s; }
+    .jump a:hover { background: rgba(255,255,255,.2); }
+    .jump a i { margin-right: 8px; color: var(--yellow-300); }
+
+    /* SECTIONS */
+    .sec { padding: 40px; }
+    .sec-gray { background: var(--slate-50); border-bottom: 1px solid var(--slate-100); }
+    .sec-white { background: #fff; }
+    .sec-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--indigo-900); margin-bottom: 28px; }
+    .sec-title i { color: var(--indigo-600); margin-right: 8px; }
+
+    .day-head { text-align: center; margin-bottom: 28px; }
+    .day-badge { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 9999px; margin-bottom: 12px; }
+    .d1 .day-badge { background: var(--indigo-50); color: var(--indigo-600); }
+    .d2 .day-badge { background: var(--blue-50); color: var(--blue-600); }
+    .day-head h2 { font-size: 28px; font-weight: 900; color: var(--slate-900); margin-bottom: 6px; }
+    .day-head p { font-size: 14px; color: var(--slate-500); font-weight: 500; }
+
+    /* INFO CARDS (meet) */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info-card { display: flex; align-items: center; gap: 16px; background: #fff; padding: 22px; border-radius: 16px; border: 1px solid var(--slate-200); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .ico-sq { flex: none; width: 48px; height: 48px; border-radius: 12px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .bg-indigo { background: var(--indigo-600); box-shadow: 0 10px 15px -3px var(--indigo-100), 0 4px 6px -4px var(--indigo-100); }
+    .bg-blue { background: var(--blue-600); box-shadow: 0 10px 15px -3px var(--blue-100), 0 4px 6px -4px var(--blue-100); }
+    .info-card .lbl { font-size: 11px; font-weight: 700; color: var(--slate-400); letter-spacing: .05em; margin-bottom: 2px; }
+    .info-card .val { font-size: 18px; font-weight: 800; color: var(--slate-900); letter-spacing: -.025em; line-height: 1.4; }
+    .info-card .val small { display: block; font-size: 13px; font-weight: 600; color: var(--slate-500); letter-spacing: -.01em; }
+
+    /* TIMELINE ITEMS */
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    .item { width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 16px 18px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(49,46,129,.18); border-color: var(--indigo-100); }
+    .time { flex: none; width: 64px; text-align: center; line-height: 1.3; }
+    .time b { display: block; font-size: 15px; font-weight: 800; color: var(--slate-900); }
+    .time span { display: block; font-size: 12px; font-weight: 600; color: var(--slate-400); }
+    .ico-round { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .d1 .ico-round { background: var(--indigo-50); color: var(--indigo-600); }
+    .d2 .ico-round { background: var(--blue-50); color: var(--blue-600); }
+    .body { flex: 1; min-width: 0; }
+    .body .t { font-size: 16px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background: var(--slate-100); color: var(--slate-500); }
+    .body p { font-size: 13.5px; color: var(--slate-500); line-height: 1.6; font-weight: 500; }
+    .chev { flex: none; color: var(--slate-400); font-size: 12px; }
+
+    /* HOTEL */
+    .notice { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 12px; padding: 14px 18px; font-size: 14px; font-weight: 600; text-align: center; margin-bottom: 18px; }
+    .rows { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .row { display: flex; gap: 16px; padding: 16px 22px; align-items: baseline; }
+    .row + .row { border-top: 1px solid var(--slate-100); }
+    .row .k { flex: none; width: 64px; font-size: 12px; font-weight: 700; color: var(--slate-400); }
+    .row .v { font-size: 16px; font-weight: 700; color: var(--slate-900); }
+    .row .v.empty { color: var(--slate-400); font-weight: 600; }
+
+    .links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .links:empty { display: none; }
+    .links a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700; color: #fff; background: var(--indigo-600); padding: 11px 22px; border-radius: 9999px; box-shadow: 0 10px 15px -3px var(--indigo-100), 0 4px 6px -4px var(--indigo-100); transition: background .2s, transform .2s; }
+    .links a:nth-child(2) { background: var(--blue-600); }
+    .links a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    /* FOOTER */
+    .foot { background: var(--indigo-950); color: var(--indigo-100); text-align: center; padding: 36px 24px; font-size: 14px; line-height: 1.8; font-weight: 500; }
+    .foot b { color: var(--yellow-300); font-weight: 800; }
+
+    /* MODAL */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.6); backdrop-filter: blur(4px); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
+    .overlay.open { display: flex; }
+    .modal { width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; background: #fff; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.4); animation: pop .3s cubic-bezier(.16,1,.3,1) both; }
+    .m-head { position: relative; background: linear-gradient(to bottom right, var(--indigo-950), var(--indigo-900), var(--blue-900)); color: #fff; padding: 32px 28px 26px; }
+    .m-close { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 9999px; border: none; background: rgba(255,255,255,.15); color: #fff; font-size: 15px; cursor: pointer; }
+    .m-close:hover { background: rgba(255,255,255,.28); }
+    .m-day { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 9999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: var(--blue-100); margin-bottom: 14px; }
+    .m-title { font-size: 24px; font-weight: 900; line-height: 1.35; margin-bottom: 8px; }
+    .m-time { font-size: 14px; font-weight: 700; color: var(--yellow-300); }
+    .m-time i { margin-right: 6px; }
+    .m-body { padding: 8px 28px 28px; }
+    .m-row { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--slate-100); }
+    .m-row:last-child { border-bottom: none; }
+    .m-row .k { flex: none; width: 60px; font-size: 12px; font-weight: 800; color: var(--indigo-600); padding-top: 3px; }
+    .m-row .v { font-size: 15px; font-weight: 600; color: var(--slate-900); line-height: 1.65; }
+
+    .m-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; }
+    .m-links a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 13px; font-weight: 700; color: var(--indigo-600); background: var(--indigo-50); border: 1px solid var(--indigo-100); padding: 9px 16px; border-radius: 9999px; transition: background .2s; }
+    .m-links a:hover { background: var(--indigo-100); }
+
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 560px) {
+      body { padding: 16px 12px; }
+      .hero { padding: 44px 22px 40px; }
+      .hero h1 { font-size: 30px; }
+      .sec { padding: 32px 18px; }
+      .grid2 { grid-template-columns: 1fr; }
+      .item { padding: 14px; gap: 10px; }
+      .time { width: 52px; }
+      .ico-round { width: 38px; height: 38px; font-size: 15px; }
+      .body .t { font-size: 15px; }
+      .row { flex-direction: column; gap: 2px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .overlay { display: none !important; }
+      .sheet { box-shadow: none; border: none; border-radius: 0; max-width: none; }
+      .item { break-inside: avoid; box-shadow: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i>인쇄하기</button>
+</div>
+
+<main class="sheet">
+  <header class="hero">
+    <div class="dots"></div>
+    <div class="hero-inner">
+      <div class="pill" id="hero-pill"></div>
+      <h1 id="hero-title"></h1>
+      <div class="bar"></div>
+      <p class="sub" id="hero-sub"></p>
+      <div class="family" id="family" role="img" aria-label="환하게 웃는 어머니와 여섯 딸들"></div>
+      <div class="jump no-print">
+        <a href="#day1"><i class="fa-solid fa-sun"></i>첫째 날</a>
+        <a href="#day2"><i class="fa-solid fa-water"></i>둘째 날</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec sec-gray">
+    <h2 class="sec-title"><i class="fa-regular fa-calendar-check"></i>출발 집합 안내</h2>
+    <div class="grid2" id="meet"></div>
+  </section>
+
+  <section class="sec sec-white d1" id="day1"></section>
+
+  <section class="sec sec-gray" id="hotel">
+    <h2 class="sec-title"><i class="fa-solid fa-hotel"></i>숙소 안내</h2>
+    <div class="notice" id="hotel-notice"></div>
+    <div class="rows" id="hotel-rows"></div>
+    <div class="links" id="hotel-links"></div>
+  </section>
+
+  <section class="sec sec-white d2" id="day2"></section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="m-head">
+      <button class="m-close" onclick="closeModalDirect()" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="m-day" id="m-day"></div>
+      <div class="m-title" id="m-title"></div>
+      <div class="m-time" id="m-time"></div>
+    </div>
+    <div class="m-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════
+   ✏️ 여기만 고치면 됩니다 (제목 · 집합 · 숙소 · 일정)
+   ════════════════════════════════════════════════ */
+
+// 네이버 지도 검색 링크 만들기: NAVER('장소 이름')
+const NAVER = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+
+// 첫 화면 문구  (노란 글씨는 <span class="y">…</span>)
+const TRIP = {
+  pill: '2027 군산 가족여행',
+  title: '어머니와 여섯 딸들이<br/>함께하는 <span class="y">군산 1박 2일</span>',
+  sub: '2027년 1월 1일(금) ~ 2일(토)<br/>함께여서 더 따뜻한 이틀',
+  footer: '<b>함께여서 더 좋은 이틀</b><br/>안전하고 즐거운 여행 되세요',
+  photo: '',   // 실제 가족사진을 넣고 싶으면 사진 주소를 여기에 적으세요. 비워두면 아래 그림이 나옵니다.
+};
+
+// 첫 화면 가족 그림 (왼쪽부터 딸 3명 · 가운데 어머니 · 딸 3명)
+// style: long(긴 머리) · bob(단발) · pony(묶음) · short(짧은 머리) · curly(곱슬) · bun(올림머리)
+// hair=머리색, top=옷 색, skin=피부색
+const FAMILY = [
+  { x: 62,  y: 122, s: 1,    skin: '#ffdfc4', hair: '#1f2937', style: 'long',  top: '#fb7185' },
+  { x: 148, y: 106, s: 1,    skin: '#fcd5b4', hair: '#3b2a20', style: 'bob',   top: '#34d399' },
+  { x: 234, y: 118, s: 1,    skin: '#ffdfc4', hair: '#5b3a29', style: 'pony',  top: '#38bdf8' },
+  { x: 406, y: 118, s: 1,    skin: '#f9d0ae', hair: '#1f2937', style: 'short', top: '#a78bfa' },
+  { x: 492, y: 106, s: 1,    skin: '#ffdfc4', hair: '#2b1d17', style: 'curly', top: '#f472b6' },
+  { x: 578, y: 122, s: 1,    skin: '#fcd5b4', hair: '#7c4a2d', style: 'long',  top: '#fb923c' },
+  { x: 320, y: 104, s: 1.18, skin: '#fcd5b4', hair: '#d1d5db', style: 'bun',   top: '#fde047', mother: true },
+];
+
+// 출발 집합 장소
+const MEETING = [
+  { label: '첫 번째 탑승', time: '10:00', place: '신천역 1번 출구 앞' },
+  { label: '두 번째 탑승', time: '10:30', place: '관악역 1번 출구 앞' },
+];
+
+// 숙소 정보 (확정되면 값만 채워 주세요. 비워두면 '미정'으로 표시됩니다)
+const HOTEL = {
+  notice: '객실 배정 등 세부 정보는 확인되는 대로 업데이트됩니다.',
+  name: '은파팰리스호텔',
+  address: '전북특별자치도 군산시 나운동 1234-31 (은파호수공원 인근)',
+  phone: '',
+  checkin: '15:00',
+  checkout: '11:00',
+  note: '',
+  links: [
+    { label: '숙소 정보 보기', icon: 'fa-solid fa-hotel', url: 'https://www.yeogi.com/domestic-accommodations/83588' },
+    { label: '지도에서 보기', icon: 'fa-solid fa-location-dot', url: 'https://map.naver.com/p/search/은파팰리스호텔' },
+  ],
+};
+
+// 일정  (time: ['시작','끝'] 또는 ['시각'] 또는 ['저녁'])
+const DAYS = [
+  {
+    id: 'day1', badge: 'DAY 1', title: '첫째 날', date: '1월 1일(금)', sub: '은파공원에서 윳놀이까지',
+    items: [
+      { key:'depart', time:['10:00'], icon:'fa-car-side', tag:'출발', title:'신천역 · 관악역 출발',
+        desc:'신천역 10시, 관악역 10시 30분에 차례로 만나 함께 출발합니다.',
+        detail:[['10:00','신천역 1번 출구 앞'],['10:30','관악역 1번 출구 앞'],['안내','집합 시간에 늦지 않게 모여 주세요']] },
+      { key:'arrive', time:['13:30'], icon:'fa-hotel', tag:'도착', title:'은파팰리스호텔 도착',
+        desc:'군산에 도착해 첫 일정을 시작합니다.',
+        detail:[['도착','13:30'],['체크인','15:00 (도착 후 은파공원 산책을 먼저 다녀옵니다)'],['숙소','은파팰리스호텔 · 자세한 정보는 숙소 안내에서 확인']] },
+      { key:'eunpa', time:['13:30','14:30'], icon:'fa-tree', tag:'산책', title:'은파공원 산책',
+        desc:'1시간 동안 천천히 걸으며 몸을 풉니다.',
+        detail:[
+          ['소요','약 1시간'],
+          ['입장','무료 · 공영주차장 2곳(무료)'],
+          ['코스','수변산책로 전체는 약 8.56km라, 1시간이면 물빛다리(용 모양 출렁다리) 일대 중심으로 걷는 걸 추천해요'],
+          ['안내','편한 신발과 따뜻한 겉옷을 챙겨 주세요']
+        ],
+        links:[
+          { label:'지도에서 보기', icon:'fa-solid fa-location-dot', url:NAVER('군산 은파호수공원') },
+          { label:'산책 코스 소개', icon:'fa-regular fa-newspaper', url:'https://www.telltrip.com/domestic-travel/gunsan-eunpa-lake-mulbit-bridge-walk/' }
+        ] },
+      { key:'checkin', time:['15:00'], icon:'fa-bed', tag:'숙박', title:'호텔 체크인',
+        desc:'객실 배정 후 잠시 숨을 고릅니다.',
+        detail:[['시간','15:00'],['안내','객실 배정은 현장에서 확인']] },
+      { key:'museum', time:['15:00','16:00'], icon:'fa-landmark', tag:'탐방', title:'군산 근현대사 박물관 · 거리 탐방',
+        desc:'군산의 근현대 이야기를 박물관과 거리에서 함께 둘러봅니다.',
+        detail:[
+          ['소요','약 1시간'],
+          ['휴관','공식 관람안내에 1월 1일은 휴관일로 되어 있어요. 방문 전 꼭 확인해 주세요'],
+          ['운영','09:00 ~ 21:00 (입장 마감 20:30) · 매월 첫째·셋째 월요일 휴관'],
+          ['주소','전북 군산시 해망로 240 · 063-454-5953 (안내소)'],
+          ['거리','거리 산책은 야외에서 할 수 있지만, 건물 내부 관람은 방문 전 확인이 필요해요']
+        ],
+        links:[
+          { label:'박물관 관람안내', icon:'fa-solid fa-landmark', url:'https://museum.gunsan.go.kr/content/sub07/07_01.jsp' },
+          { label:'박물관 지도', icon:'fa-solid fa-location-dot', url:NAVER('군산근대역사박물관') },
+          { label:'거리 지도', icon:'fa-solid fa-route', url:NAVER('군산 근대역사문화거리') },
+          { label:'거리 둘러볼 곳', icon:'fa-regular fa-newspaper', url:'https://www.jjan.kr/articleAmp/20160913591642' }
+        ] },
+      { key:'dinner', time:['16:00','18:00'], icon:'fa-utensils', tag:'식사', title:'저녁 · 고군산꽃게장 군산본점',
+        desc:'16시에 출발해 16시 30분 도착, 1시간 30분 동안 여유롭게 식사합니다.',
+        detail:[['출발','16:00'],['도착','16:30'],['식사','약 1시간 30분'],['장소','고군산꽃게장 군산본점']],
+        links:[{ label:'지도에서 보기', icon:'fa-solid fa-location-dot', url:NAVER('고군산꽃게장 군산본점') }] },
+      { key:'cafe1', time:['18:00','19:30'], icon:'fa-mug-hot', tag:'카페', title:'감성카페 · 리투스',
+        desc:'1시간 30분 정도 따뜻한 차와 함께 이야기를 나눕니다.',
+        detail:[['소요','약 1시간 30분'],['안내','단체석 여부는 사전에 확인하면 좋아요']],
+        links:[{ label:'지도에서 보기', icon:'fa-solid fa-location-dot', url:NAVER('리투스 군산') }] },
+      { key:'back', time:['19:30'], icon:'fa-door-open', tag:'이동', title:'호텔로 복귀',
+        desc:'숙소로 돌아와 잠시 정비하는 시간을 갖습니다.',
+        detail:[['안내','카페 이후 숙소로 돌아와 샤워와 정비 후 한 곳에 모입니다']] },
+      { key:'yut', time:['저녁'], icon:'fa-dice', tag:'놀이', title:'한 곳에 모여 윳놀이',
+        desc:'정비를 마치고 다 함께 모여 윳놀이 한 판!',
+        detail:[['모임','한 객실(또는 라운지)에 모이기'],['준비','윷판과 윷은 챙겨 오는 분이 있으면 좋아요']] },
+      { key:'tea1', time:['밤'], icon:'fa-moon', tag:'휴식', title:'삼삼오오 티타임 · 잠들기',
+        desc:'삼삼오오 모여 못다 한 이야기를 나누다 잠자리에 듭니다.',
+        detail:[['안내','내일 아침 식사는 7시 30분부터입니다']] },
+    ]
+  },
+  {
+    id: 'day2', badge: 'DAY 2', title: '둘째 날', date: '1월 2일(토)', sub: '채석강에서 선유도까지',
+    items: [
+      { key:'breakfast', time:['07:30','09:00'], icon:'fa-bread-slice', tag:'조식', title:'조식 (자유롭게)',
+        desc:'7시 30분부터 9시까지 편한 시간에 자유롭게 식사합니다.',
+        detail:[['시간','07:30 – 09:00'],['안내','체크아웃 준비를 미리 해 두세요']] },
+      { key:'tea2', time:['오전'], icon:'fa-mug-saucer', tag:'휴식', title:'삼삼오오 티타임',
+        desc:'출발 전까지 여유롭게 이야기를 나눕니다.',
+        detail:[['안내','10시 출발이니 짐 정리를 미리 해 주세요']] },
+      { key:'depart2', time:['10:00'], icon:'fa-car-side', tag:'이동', title:'격포 채석강으로 출발',
+        desc:'1시간 정도 이동합니다.',
+        detail:[['출발','10:00'],['도착','11:00 예정'],['목적지','격포 채석강']],
+        links:[{ label:'채석강 길 찾기', icon:'fa-solid fa-route', url:NAVER('격포 채석강') }] },
+      { key:'chaeseok', time:['11:00','11:30'], icon:'fa-water', tag:'산책', title:'격포 채석강 산책',
+        desc:'30분 동안 바다 절벽을 따라 천천히 걷습니다.',
+        detail:[['소요','약 30분'],['안내','바닷바람이 차니 따뜻하게 입고 오세요']],
+        links:[{ label:'지도에서 보기', icon:'fa-solid fa-location-dot', url:NAVER('격포 채석강') }] },
+      { key:'lunch', time:['13:00'], icon:'fa-utensils', tag:'식사', title:'점심 · 선유도 밤바다',
+        desc:'선유도에서 함께 점심을 먹습니다.',
+        detail:[['시간','13:00'],['장소','선유도 밤바다']],
+        links:[{ label:'지도에서 보기', icon:'fa-solid fa-location-dot', url:NAVER('선유도밤바다') }] },
+      { key:'cafe2', time:['14:00'], icon:'fa-mug-hot', tag:'카페', title:'감성카페 · 선유도에물들다',
+        desc:'여행의 마지막 카페 타임입니다.',
+        detail:[['시간','14:00'],['장소','선유도에물들다']],
+        links:[{ label:'지도에서 보기', icon:'fa-solid fa-location-dot', url:NAVER('선유도에물들다') }] },
+      { key:'home', time:['15:00'], icon:'fa-house', tag:'귀가', title:'집으로 출발',
+        desc:'즐거운 기억을 안고 안전하게 돌아갑니다.',
+        detail:[['출발','15:00'],['안내','졸음운전 조심, 무사히 귀가하세요']] },
+    ]
+  }
+];
+
+/* ════════════════ 아래는 화면을 그리는 코드 (수정 불필요) ════════════════ */
+
+const MODAL = {};
+
+function renderTop() {
+  document.getElementById('hero-pill').textContent = TRIP.pill;
+  document.getElementById('hero-title').innerHTML = TRIP.title;
+  document.getElementById('hero-sub').innerHTML = TRIP.sub;
+  document.getElementById('foot').innerHTML = TRIP.footer;
+  const icons = [['bg-indigo','fa-regular fa-clock'], ['bg-blue','fa-solid fa-location-dot']];
+  document.getElementById('meet').innerHTML = MEETING.map((m, i) => `
+    <div class="info-card">
+      <div class="ico-sq ${icons[i % 2][0]}"><i class="${icons[i % 2][1]}"></i></div>
+      <div>
+        <div class="lbl">${m.label}</div>
+        <div class="val">${m.time}<small>${m.place}</small></div>
+      </div>
+    </div>`).join('');
+}
+
+function person(p, i) {
+  const H = p.hair;
+  const back = {
+    long:  `<path d="M-31 -4 Q-35 -37 0 -37 Q35 -37 31 -4 L36 46 Q0 54 -36 46 Z" fill="${H}"/>`,
+    bob:   `<path d="M-31 -2 Q-35 -37 0 -37 Q35 -37 31 -2 L32 22 Q0 29 -32 22 Z" fill="${H}"/>`,
+    pony:  `<path d="M22 -22 Q56 -24 46 24 Q42 6 24 -4 Z" fill="${H}"/><circle cx="25" cy="-20" r="4.5" fill="#fde047"/>`,
+    bun:   `<circle cx="0" cy="-40" r="12" fill="${H}"/>`,
+    curly: [[-27,-12,13],[27,-12,13],[0,-32,15],[-32,8,10],[32,8,10]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join(''),
+    short: ''
+  }[p.style] || '';
+  const cap = `<path d="M-27 -2 Q-31 -35 0 -34 Q31 -35 27 -2 Q15 -22 0 -19 Q-15 -22 -27 -2 Z" fill="${H}"/>`;
+  const glasses = p.mother
+    ? `<g fill="none" stroke="#64748b" stroke-width="2"><circle cx="-9.8" cy="-4" r="8"/><circle cx="9.8" cy="-4" r="8"/><path d="M-1.8 -5 L1.8 -5"/></g>` : '';
+  const buttons = p.mother
+    ? `<circle cx="0" cy="66" r="3" fill="#ca8a04"/><circle cx="0" cy="88" r="3" fill="#ca8a04"/>` : '';
+  return `
+  <g transform="translate(${p.x} ${p.y}) scale(${p.s})">
+    <g class="fig" style="animation-delay:${(i * 0.35).toFixed(2)}s">
+      <path d="M-36 150 L-31 46 Q-29 30 -12 28 L12 28 Q29 30 31 46 L36 150 Z" fill="${p.top}"/>
+      <rect x="-7" y="18" width="14" height="14" rx="5" fill="${p.skin}"/>
+      <path d="M-10 29 L0 42 L10 29 Z" fill="${p.skin}"/>
+      ${buttons}
+      ${back}
+      <circle cx="0" cy="0" r="26" fill="${p.skin}"/>
+      <circle cx="-17" cy="9" r="5.5" fill="#fb7185" opacity=".4"/>
+      <circle cx="17" cy="9" r="5.5" fill="#fb7185" opacity=".4"/>
+      <g fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round">
+        <path d="M-13 -3 Q-8.5 -9 -4 -3"/><path d="M4 -3 Q8.5 -9 13 -3"/>
+      </g>
+      <path d="M-10 7 Q0 24 10 7 Z" fill="#be123c"/>
+      <path d="M-5 14 Q0 19 5 14 Q0 12 -5 14 Z" fill="#fda4af"/>
+      ${cap}
+      ${glasses}
+    </g>
+  </g>`;
+}
+
+function renderFamily() {
+  const el = document.getElementById('family');
+  if (TRIP.photo) { el.innerHTML = `<img src="${TRIP.photo}" alt="어머니와 여섯 딸들" />`; return; }
+  const star = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="spark" style="animation-delay:${d}s" d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="#fde047"/></g>`;
+  const heart = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="spark" style="animation-delay:${d}s" d="M0 6 C-12 -4 -6 -14 0 -7 C6 -14 12 -4 0 6 Z" fill="#fb7185"/></g>`;
+  el.innerHTML = `
+  <svg viewBox="0 0 640 230" aria-hidden="true">
+    <circle cx="320" cy="118" r="120" fill="#fde047" opacity=".08"/>
+    <ellipse cx="320" cy="236" rx="340" ry="56" fill="#fff" opacity=".07"/>
+    ${star(30, 46, 1.1, 0)}${star(118, 22, .8, .6)}${star(212, 44, .7, 1.1)}${star(440, 38, .8, .3)}${star(526, 20, 1, .9)}${star(612, 50, 1.1, 1.4)}
+    ${heart(290, 30, 1.1, .4)}${heart(350, 24, 1.4, 1)}${heart(322, 12, .8, 1.6)}
+    ${FAMILY.map(person).join('')}
+  </svg>`;
+}
+
+function timeHtml(t) {
+  return `<b>${t[0]}</b>` + (t[1] ? `<span>~ ${t[1]}</span>` : '');
+}
+
+function renderDays() {
+  DAYS.forEach(day => {
+    const items = day.items.map(it => {
+      MODAL[it.key] = { day: `${day.badge} · ${day.date}`, title: it.title, time: it.time.join(' ~ '), detail: it.detail, links: it.links || [] };
+      return `
+      <button class="item" onclick="openModal('${it.key}')">
+        <div class="time">${timeHtml(it.time)}</div>
+        <div class="ico-round"><i class="fa-solid ${it.icon}"></i></div>
+        <div class="body">
+          <div class="t">${it.title}<span class="tag">${it.tag}</span></div>
+          <p>${it.desc}</p>
+        </div>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>`;
+    }).join('');
+    document.getElementById(day.id).innerHTML = `
+      <div class="day-head">
+        <span class="day-badge">${day.badge}</span>
+        <h2>${day.title}</h2>
+        <p>${day.date} · ${day.sub}</p>
+      </div>
+      <div class="list">${items}</div>`;
+  });
+}
+
+function renderHotel() {
+  document.getElementById('hotel-notice').innerHTML = '<i class="fa-solid fa-circle-info" style="margin-right:8px"></i>' + HOTEL.notice;
+  const rows = [['숙소명', HOTEL.name], ['주소', HOTEL.address], ['연락처', HOTEL.phone], ['체크인', HOTEL.checkin], ['체크아웃', HOTEL.checkout], ['안내', HOTEL.note]];
+  document.getElementById('hotel-rows').innerHTML = rows.map(([k, v]) =>
+    `<div class="row"><span class="k">${k}</span><span class="v ${v ? '' : 'empty'}">${v || '미정'}</span></div>`).join('');
+  document.getElementById('hotel-links').innerHTML = (HOTEL.links || []).map(l =>
+    `<a href="${l.url}" target="_blank" rel="noopener"><i class="${l.icon}"></i>${l.label}</a>`).join('');
+}
+
+function openModal(key) {
+  const d = MODAL[key]; if (!d) return;
+  document.getElementById('m-day').textContent = d.day;
+  document.getElementById('m-title').textContent = d.title;
+  document.getElementById('m-time').innerHTML = '<i class="fa-regular fa-clock"></i>' + d.time;
+  document.getElementById('m-body').innerHTML = d.detail.map(([k, v]) =>
+    `<div class="m-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')
+    + (d.links.length ? '<div class="m-links">' + d.links.map(l =>
+      `<a href="${l.url}" target="_blank" rel="noopener"><i class="${l.icon}"></i>${l.label}</a>`).join('') + '</div>' : '');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalDirect() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModal(e) { if (e.target.id === 'overlay') closeModalDirect(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+renderTop(); renderFamily(); renderDays(); renderHotel();
+</script>
+</body>
+</html>
